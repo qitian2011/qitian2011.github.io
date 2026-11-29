@@ -24,7 +24,8 @@
 
 ## 联系
 
-- 微信：**Pansq2011**（加好友请备注来意）
+- 微信号：**Pansq2011**（加好友请备注来意）
+- X：[@qitian2011](https://x.com/qitian2011)（加好友请备注来意）
 - GitHub：[@qitian2011](https://github.com/qitian2011)
 - 邮箱：18117041808@163.com
 

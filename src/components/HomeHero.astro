@@ -1,0 +1,270 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="home-hero">
+	<div class="hero-inner">
+		<h1 class="hero-title">{siteConfig.title}</h1>
+		<div class="hero-typing">
+			<p><span id="hero-typed"></span><i class="hero-caret" id="hero-caret"></i></p>
+		</div>
+	</div>
+</section>
+
+<style is:global>
+	:root {
+		--hero-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", STSong, "SimSun", serif;
+	}
+
+	/* ── 首页整幅铺开：去掉栅格留白与侧栏（侧栏改在正文区自绘） ── */
+	body:has(#home-hero) #main-panel {
+		top: 0;
+	}
+	body:has(#home-hero) #main-panel > .relative {
+		max-width: none;
+	}
+	body:has(#home-hero) #main-grid {
+		padding-left: 0;
+		padding-right: 0;
+	}
+	body:has(#home-hero) #swup-container {
+		overflow: visible;
+		max-width: none;
+	}
+	/* 入场动画会残留 transform，导致 fixed 背景改为相对它定位 */
+	body:has(#home-hero) #content-wrapper {
+		animation: none;
+		opacity: 1;
+	}
+
+	/* ── 首屏 ── */
+	body:has(#home-hero) #navbar-wrapper {
+		transition: opacity 0.45s ease, transform 0.45s ease;
+	}
+	body:has(#home-hero):not(.hero-nav-shown) #navbar-wrapper {
+		opacity: 0;
+		transform: translateY(-120%);
+		pointer-events: none;
+	}
+
+	#home-hero {
+		position: relative;
+		z-index: 2;
+		min-height: 100vh;
+		min-height: 100svh;
+		display: grid;
+		place-items: center;
+		padding: 0 24px;
+		text-align: center;
+	}
+	#home-hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(
+			58% 42% at 50% 47%,
+			rgba(3, 6, 11, 0.66) 0%,
+			rgba(3, 6, 11, 0.42) 40%,
+			rgba(3, 6, 11, 0.14) 64%,
+			rgba(3, 6, 11, 0) 80%
+		);
+		opacity: calc(1 - var(--hp) * 1.5);
+	}
+	#home-hero .hero-inner {
+		position: relative;
+		opacity: calc(1 - var(--hp) * 1.5);
+		transform: translate3d(0, calc(var(--hp) * -46px), 0);
+		will-change: opacity, transform;
+	}
+
+	.hero-title {
+		font-family: var(--hero-serif);
+		font-weight: 500;
+		font-size: clamp(2.2rem, 5.2vw, 6.4rem);
+		line-height: 1.18;
+		letter-spacing: 0.22em;
+		text-indent: 0.22em;
+		color: #fff;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 6px 34px rgba(0, 0, 0, 0.55);
+		animation: hero-rise 0.95s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	@keyframes hero-rise {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.hero-typing {
+		margin-top: clamp(18px, 3.2vh, 34px);
+		min-height: 3.4em;
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		animation: hero-rise 0.95s 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	.hero-typing p {
+		font-size: clamp(0.92rem, 1.45vw, 1.3rem);
+		line-height: 1.7;
+		letter-spacing: 0.06em;
+		color: rgba(255, 255, 255, 0.9);
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 22px rgba(0, 0, 0, 0.6);
+		max-width: min(30em, 92vw);
+		word-break: break-word;
+	}
+	.hero-caret {
+		display: inline-block;
+		width: 0.08em;
+		height: 1.02em;
+		margin-left: 0.12em;
+		vertical-align: -0.16em;
+		background: rgba(255, 255, 255, 0.85);
+		animation: hero-blink 1.05s steps(1, end) infinite;
+	}
+	@keyframes hero-blink {
+		0%,
+		49% {
+			opacity: 1;
+		}
+		50%,
+		100% {
+			opacity: 0;
+		}
+	}
+	@media (max-width: 520px) {
+		.hero-typing {
+			min-height: 5.2em;
+		}
+	}
+
+	/* ── 下拉区：文章列表 + 侧栏 ── */
+	.home-posts {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		max-width: 75rem;
+		margin: 0 auto;
+		padding: 9vh 1rem 5rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+	.home-posts-main {
+		min-width: 0;
+	}
+	/* 侧栏只在桌面出现，移动端保持单列阅读 */
+	.home-side {
+		display: none;
+		min-width: 0;
+	}
+	@media (min-width: 1024px) {
+		.home-posts {
+			grid-template-columns: 17.5rem minmax(0, 1fr);
+		}
+		.home-side {
+			display: block;
+		}
+		/* 侧栏卡片吸顶，避开 4rem 高的导航条 */
+		.home-side > #sidebar {
+			height: 100%;
+		}
+		.home-side #sidebar-sticky {
+			top: 5.5rem;
+		}
+	}
+	@media (max-width: 1023px) {
+		.home-posts {
+			padding-top: 5vh;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-caret,
+		.hero-title,
+		.hero-typing {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	const LINES = [
+		"备份是很有用的，别问我怎么知道的",
+		"人生最苦痛的是梦醒了无路可以走",
+		"too simple, too young, sometimes naive",
+	];
+
+	let typingTimer: ReturnType<typeof setTimeout> | null = null;
+
+	function stopTyping() {
+		if (typingTimer) {
+			clearTimeout(typingTimer);
+			typingTimer = null;
+		}
+	}
+
+	function startTyping() {
+		stopTyping();
+		const out = document.getElementById("hero-typed");
+		const caret = document.getElementById("hero-caret");
+		if (!out) return;
+
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			out.textContent = LINES[0];
+			if (caret) caret.style.display = "none";
+			return;
+		}
+
+		let li = 0;
+		let n = 0;
+		let deleting = false;
+		const SPEED_TYPE = 92;
+		const SPEED_DEL = 42;
+		const HOLD = 1750;
+		const GAP = 420;
+
+		const tick = () => {
+			const line = LINES[li];
+			if (!deleting) {
+				n++;
+				out.textContent = line.slice(0, n);
+				if (out.textContent.length >= line.length) {
+					deleting = true;
+					typingTimer = setTimeout(tick, HOLD);
+					return;
+				}
+				typingTimer = setTimeout(tick, SPEED_TYPE + Math.random() * 55);
+				return;
+			}
+			n--;
+			if (n < 0) n = 0;
+			out.textContent = line.slice(0, n);
+			if (n === 0) {
+				deleting = false;
+				li = (li + 1) % LINES.length;
+				typingTimer = setTimeout(tick, GAP);
+				return;
+			}
+			typingTimer = setTimeout(tick, SPEED_DEL);
+		};
+
+		typingTimer = setTimeout(tick, 650);
+	}
+
+	function bindHero() {
+		if (!document.getElementById("home-hero")) {
+			stopTyping();
+			return;
+		}
+		startTyping();
+	}
+
+	document.addEventListener("astro:page-load", bindHero);
+	document.addEventListener("DOMContentLoaded", bindHero);
+	if (document.readyState !== "loading") bindHero();
+</script>

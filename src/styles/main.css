@@ -150,3 +150,123 @@
     }
   }
 }
+
+/* ==========================================================================
+   站点外壳
+   ========================================================================== */
+
+/* 内容列：无侧栏，单列居中 */
+#swup-container {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 导航栏：顶部通栏 */
+#navbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+}
+
+#navbar > .card-base {
+    width: 100%;
+    max-width: none !important;
+    height: 4rem;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: none !important;
+    background-color: rgba(255, 255, 255, 0.74) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    padding-left: max(1.25rem, calc((100vw - 75rem) / 2 + 1.25rem)) !important;
+    padding-right: max(1.25rem, calc((100vw - 75rem) / 2 + 1.25rem)) !important;
+    transition:
+        background-color 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        backdrop-filter 0.35s ease;
+}
+
+/* 滚动后：底色压实、落下阴影，导航条与页面产生层次 */
+body.is-scrolled #navbar > .card-base {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 8px 30px rgba(8, 12, 18, 0.12) !important;
+    border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+}
+html.dark body.is-scrolled #navbar > .card-base {
+    background-color: rgba(10, 13, 18, 0.82) !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #navbar > .card-base {
+    background-color: rgba(10, 13, 18, 0.6) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 顶部那条随滚动推进的细线 */
+#navbar-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--primary);
+    transform: scaleX(var(--sp, 0));
+    transform-origin: left center;
+    opacity: 0.75;
+    transition: transform 0.08s linear;
+}
+
+/* 导航项 hover 下划线 */
+#navbar a.btn-plain {
+    position: relative;
+}
+#navbar a.btn-plain::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+#navbar a.btn-plain:hover::after {
+    transform: scaleX(1);
+}
+
+/* 有背景图的页面：卡片改半透明毛玻璃 */
+body:has(#site-bg) #main-panel {
+    --card-bg: rgba(255, 255, 255, 0.8);
+}
+html.dark body:has(#site-bg) #main-panel {
+    --card-bg: rgba(22, 26, 33, 0.66);
+}
+body:has(#site-bg) #main-panel .card-base {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
+}
+body:has(#site-bg) .footer > div > div {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* 文章状态栏 */
+.post-status {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(128, 128, 128, 0.28);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}

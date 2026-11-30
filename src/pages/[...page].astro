@@ -1,5 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
+import HomeHero from "../components/HomeHero.astro";
+import SideBar from "../components/widget/SideBar.astro";
 import Pagination from "../components/control/Pagination.astro";
 import PostPage from "../components/PostPage.astro";
 import { PAGE_SIZE } from "../constants/constants";
@@ -15,9 +17,27 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 
 const len = page.data.length;
+const isHomeHero = page.currentPage === 1;
 ---
 
 <MainGridLayout>
-    <PostPage page={page}></PostPage>
-    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+    {isHomeHero ? (
+        <>
+            <HomeHero />
+            <div class="home-posts">
+                <aside class="home-side">
+                    <SideBar></SideBar>
+                </aside>
+                <div class="home-posts-main">
+                    <PostPage page={page}></PostPage>
+                    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+                </div>
+            </div>
+        </>
+    ) : (
+        <>
+            <PostPage page={page}></PostPage>
+            <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+        </>
+    )}
 </MainGridLayout>

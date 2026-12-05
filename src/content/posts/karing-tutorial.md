@@ -9,13 +9,15 @@ draft: false
 
 Karing 是一个多内核代理客户端，Win / Mac / 安卓 / iOS 都能用，一份订阅导入就能跑。这篇是照着做就能跑通的完整流程——每一步都有截图，不用自己猜按钮在哪。
 
+> 教程编写时最新版为 **v1.2.27.3004**，后续版本界面可能会与图片所示内容有所差异，请以最新版为准。
+
 ## 1. 下载
 
 链接复制到浏览器打开（走了 GitHub 加速，国内直接下）：
 
-- **Windows**：[karing_1.2.26.2920_windows_x64.exe](https://gh-proxy.org/https://github.com/KaringX/karing/releases/download/v1.2.26.2920/karing_1.2.26.2920_windows_x64.exe)
+- **Windows**：[karing_1.2.27.3001_windows_x64.exe](https://gh-proxy.org/https://github.com/KaringX/karing/releases/download/v1.2.26.2920/karing_1.2.27.3001_windows_x64.exe)
 - **macOS**：[karing_1.2.27.3001_macos_universal.dmg](https://gh-proxy.org/https://github.com/KaringX/karing/releases/download/v1.2.27.3001/karing_1.2.27.3001_macos_universal.dmg)
-- **安卓**：[karing_1.2.26.2920_android_arm.apk](https://gh-proxy.org/https://github.com/KaringX/karing/releases/download/v1.2.26.2920/karing_1.2.26.2920_android_arm.apk)
+- **安卓**：[karing_1.2.27.3001_android_arm.apk](https://gh-proxy.org/https://github.com/KaringX/karing/releases/download/v1.2.26.2920/karing_1.2.27.3001_android_arm.apk)
 - **iOS**：需要把 App Store 切换到中国大陆以外的地区，搜索 Karing 下载，[App Store 链接](https://apps.apple.com/us/app/karing/id6472431552)
 
 ## 2. 从机场复制你的订阅链接

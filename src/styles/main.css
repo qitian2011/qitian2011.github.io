@@ -247,16 +247,19 @@ html.dark #navbar > .card-base {
     transform: scaleX(1);
 }
 
-/* 有背景图的页面：卡片改半透明毛玻璃 */
+/* 有背景图的页面：卡片半透明玻璃（亮色 0.62 / 暗色 0.55：能透出背景，又保留卡片轮廓） */
 body:has(#site-bg) #main-panel {
-    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.62);
 }
 html.dark body:has(#site-bg) #main-panel {
-    --card-bg: rgba(22, 26, 33, 0.66);
+    --card-bg: rgba(22, 26, 33, 0.55);
 }
 body:has(#site-bg) #main-panel .card-base {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
+    /* 背景更透后加一层模糊，保证正文可读 */
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
 }
 body:has(#site-bg) .footer > div > div {
     color: rgba(255, 255, 255, 0.55);

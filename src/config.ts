@@ -48,6 +48,11 @@ export const navBarConfig: NavBarConfig = {
 			url: "/tutorials/",
 			external: false,
 		},
+		{
+			name: "财经日报",
+			url: "/finance/",
+			external: false,
+		},
 		LinkPreset.About,
 		{
 			name: "GitHub",

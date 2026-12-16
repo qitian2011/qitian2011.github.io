@@ -1,0 +1,58 @@
+---
+
+import PostCard from "../components/PostCard.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
+
+const allPosts = await getSortedPosts();
+const financePosts = allPosts.filter((post) => post.data.category === "财经日报");
+
+let delay = 0;
+const interval = 50;
+---
+
+<MainGridLayout title="财经日报" description="A股每日早报、午报、晚报与复盘">
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
+        <div class="card-base z-10 px-9 py-7 relative w-full">
+            <h1 class="text-2xl font-bold text-90 onload-animation">财经日报</h1>
+            <p class="text-sm text-50 mt-3 leading-relaxed onload-animation" style="animation-delay: calc(var(--content-delay) + 50ms);">
+                每天早、中、晚三篇 A股复盘——<b>情绪周期、涨停梯队、资金流向</b>与次日操作提示。
+                <br>全是数据留痕，不构成投资建议，盈亏自负。
+            </p>
+        </div>
+    </div>
+
+    {financePosts.length > 0 ? (
+        <div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
+            {financePosts.map((entry) => (
+                <PostCard
+                    entry={entry}
+                    title={entry.data.title}
+                    tags={entry.data.tags}
+                    category={entry.data.category}
+                    published={entry.data.published}
+                    updated={entry.data.updated}
+                    url={getPostUrlBySlug(entry.slug)}
+                    image={entry.data.image}
+                    description={entry.data.description}
+                    draft={entry.data.draft}
+                    class:list="onload-animation"
+                    style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+                ></PostCard>
+            ))}
+        </div>
+    ) : (
+        <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative">
+            <div class="card-base z-10 px-12 py-12 relative w-full flex flex-col items-center justify-center">
+                <p class="text-sm text-50 text-center leading-relaxed">
+                    财经日报还在整理中。<br>
+                    写文章时把 <code class="bg-[var(--inline-code-bg)] text-[var(--inline-code-color)] px-1.5 py-0.5 rounded-md text-xs">category</code> 设成 <code class="bg-[var(--inline-code-bg)] text-[var(--inline-code-color)] px-1.5 py-0.5 rounded-md text-xs">财经日报</code>，就会自动出现在这里。
+                </p>
+                <a href={Astro.site?.toString() ?? "/"} class="btn-regular rounded-lg h-10 px-6 mt-6 inline-flex items-center gap-2 text-sm font-medium">
+                    先去首页看看
+                </a>
+            </div>
+        </div>
+    )}
+</MainGridLayout>

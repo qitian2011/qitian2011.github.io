@@ -11,12 +11,12 @@ const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 	<picture>
 		<source
 			media="(min-aspect-ratio: 1/1)"
-			srcset={`${base}/home/bg-wide-1600.jpg 1600w, ${base}/home/bg-wide-2560.jpg 2560w`}
+			srcset={`${base}/home/bg-wide-1600.webp 1600w, ${base}/home/bg-wide-2560.webp 2560w`}
 			sizes="100vw"
 		/>
-		<source media="(min-aspect-ratio: 2/3)" srcset={`${base}/home/bg-tablet.jpg`} sizes="100vw" />
-		<source srcset={`${base}/home/bg-tall.jpg`} sizes="100vw" />
-		<img src={`${base}/home/bg-wide-2560.jpg`} alt="" fetchpriority="high" decoding="async" />
+		<source media="(min-aspect-ratio: 2/3)" srcset={`${base}/home/bg-tablet.webp`} sizes="100vw" />
+		<source srcset={`${base}/home/bg-tall.webp`} sizes="100vw" />
+		<img src={`${base}/home/bg-wide-2560.webp`} alt="" fetchpriority="high" decoding="async" />
 	</picture>
 </div>
 <div id="site-scrim" class:list={[`is-${variant}`]} aria-hidden="true"></div>

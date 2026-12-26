@@ -1,6 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
+import I18nKey from "../../i18n/i18nKey";
+import { i18n } from "../../i18n/translation";
 import { type NavBarLink } from "../../types/config";
+import { getCategoryList, getTagList } from "../../utils/content-utils";
 import { url } from "../../utils/url-utils";
 
 interface Props {
@@ -8,8 +11,11 @@ interface Props {
 }
 
 const links = Astro.props.links;
+// 移动端侧栏被隐藏，这里补上分类/标签入口（与归档页筛选联动）
+const categories = await getCategoryList();
+const tags = await getTagList();
 ---
-<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2"]}>
+<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2 max-h-[calc(100vh-6rem)] overflow-y-auto hide-scrollbar"]}>
     {links.map((link) => (
         <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
             hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition
@@ -29,4 +35,28 @@ const links = Astro.props.links;
             </Icon>}
         </a>
     ))}
+    {(categories.length > 0 || tags.length > 0) && (
+        <div class="mt-1 pt-2 border-t border-black/10 dark:border-white/15">
+            {categories.length > 0 && (
+                <div class="px-3 pt-1 pb-1.5 text-xs font-bold text-black/50 dark:text-white/50">{i18n(I18nKey.categories)}</div>
+                <div class="flex flex-wrap gap-1.5 px-3 pb-2 max-h-28 overflow-y-auto hide-scrollbar">
+                    {categories.map((c) => (
+                        <a href={c.url} class="rounded-md px-2 py-1 text-xs transition bg-black/[0.04] dark:bg-white/5 text-black/75 dark:text-white/75 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)]">
+                            {c.name}<span class="ml-1 text-black/40 dark:text-white/40">{c.count}</span>
+                        </a>
+                    ))}
+                </div>
+            )}
+            {tags.length > 0 && (
+                <div class="px-3 pt-1 pb-1.5 text-xs font-bold text-black/50 dark:text-white/50">{i18n(I18nKey.tags)}</div>
+                <div class="flex flex-wrap gap-1.5 px-3 pb-2 max-h-36 overflow-y-auto hide-scrollbar">
+                    {tags.map((t) => (
+                        <a href={url(`/archive/?tag=${encodeURIComponent(t.name)}`)} class="rounded-md px-2 py-1 text-xs transition bg-black/[0.04] dark:bg-white/5 text-black/75 dark:text-white/75 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)]">
+                            #{t.name}<span class="ml-1 text-black/40 dark:text-white/40">{t.count}</span>
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
+    )}
 </div>

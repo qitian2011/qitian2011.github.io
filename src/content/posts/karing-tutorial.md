@@ -24,39 +24,39 @@ Karing 是一个多内核代理客户端，Win / Mac / 安卓 / iOS 都能用，
 
 打开你买流量的机场网站，在「订阅」或「一键导入」页面复制订阅链接（通常是一个很长的一键订阅地址）。
 
-![从机场复制订阅链接](/images/karing-tutorial/01.png)
+![从机场复制订阅链接](/images/karing-tutorial/01.webp)
 
 ## 3. 添加配置
 
 ### 3.1 打开 Karing，进入配置页面
 
-![进入配置页面](/images/karing-tutorial/02.png)
+![进入配置页面](/images/karing-tutorial/02.webp)
 
 ### 3.2 点右上角的「⋮」三个点按钮，进入更多设置
 
-![进入更多设置](/images/karing-tutorial/03.png)
+![进入更多设置](/images/karing-tutorial/03.webp)
 
 ### 3.3 添加配置
 
-![添加配置](/images/karing-tutorial/04.png)
+![添加配置](/images/karing-tutorial/04.webp)
 
 ### 3.4 添加配置连接
 
-![添加配置连接](/images/karing-tutorial/05.png)
+![添加配置连接](/images/karing-tutorial/05.webp)
 
 ### 3.5 把机场提供的订阅链接粘贴到输入框中
 
-![粘贴订阅链接](/images/karing-tutorial/06.png)
+![粘贴订阅链接](/images/karing-tutorial/06.webp)
 
 ### 3.6 保存
 
-![保存](/images/karing-tutorial/07.png)
+![保存](/images/karing-tutorial/07.webp)
 
 ### 3.7 确认提示窗口
 
 第一次添加某些订阅时，Karing 可能会弹出提示窗口。按照提示点击「确定」即可。
 
-![确认提示窗口](/images/karing-tutorial/08.png)
+![确认提示窗口](/images/karing-tutorial/08.webp)
 
 ### 3.8 选择内核
 
@@ -64,39 +64,39 @@ Karing 是一个多内核代理客户端，Win / Mac / 安卓 / iOS 都能用，
 
 如果订阅添加成功，就可以在配置列表中看到刚刚导入的机场订阅。
 
-![选择内核](/images/karing-tutorial/09.png)
+![选择内核](/images/karing-tutorial/09.webp)
 
-![保存内核](/images/karing-tutorial/10.png)
+![保存内核](/images/karing-tutorial/10.webp)
 
 ### 3.9 展开节点列表
 
 订阅添加完成后，在刚才导入的订阅配置上，点击左侧的下拉按钮，展开节点列表。
 
-![展开节点列表](/images/karing-tutorial/11.png)
+![展开节点列表](/images/karing-tutorial/11.webp)
 
 ### 3.10 测试节点延迟
 
 点击右侧的闪电图标，测试节点延迟。
 
-![测试节点延迟](/images/karing-tutorial/12.png)
+![测试节点延迟](/images/karing-tutorial/12.webp)
 
 ### 3.11 进入节点选择页面
 
 返回 Karing 主界面，点击主界面右下角的图标，进入节点选择页面。
 
-![进入节点选择页面](/images/karing-tutorial/13.png)
+![进入节点选择页面](/images/karing-tutorial/13.webp)
 
 ### 3.12 选择节点
 
 找到刚才导入的机场订阅，选择一个地区节点。
 
-![选择节点](/images/karing-tutorial/14.png)
+![选择节点](/images/karing-tutorial/14.webp)
 
 ### 3.13 开启代理
 
 选择好需要使用的节点后，返回 Karing 主界面，找到主界面的代理开关，点击开启。
 
-![开启代理](/images/karing-tutorial/15.png)
+![开启代理](/images/karing-tutorial/15.webp)
 
 当代理状态显示为开启后，Karing 就会开始按照当前选择的节点进行网络连接。此时可以打开浏览器测试网页访问，或者打开 YouTube、ChatGPT 等服务进行实际测试。
 

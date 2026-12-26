@@ -247,9 +247,9 @@ html.dark #navbar > .card-base {
     transform: scaleX(1);
 }
 
-/* 有背景图的页面：卡片半透明玻璃（亮色 0.62 / 暗色 0.55：能透出背景，又保留卡片轮廓） */
+/* 有背景图的页面：卡片半透明玻璃（亮色 0.82：保证正文对比度；暗色 0.55：透出背景又保留卡片轮廓） */
 body:has(#site-bg) #main-panel {
-    --card-bg: rgba(255, 255, 255, 0.62);
+    --card-bg: rgba(255, 255, 255, 0.82);
 }
 html.dark body:has(#site-bg) #main-panel {
     --card-bg: rgba(22, 26, 33, 0.55);
@@ -261,8 +261,9 @@ body:has(#site-bg) #main-panel .card-base {
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     backdrop-filter: blur(18px) saturate(150%);
 }
+/* 页脚直接叠在深色背景图上（两种主题下背景均偏暗），用高透明白字保证可读 */
 body:has(#site-bg) .footer > div > div {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 /* 文章状态栏 */

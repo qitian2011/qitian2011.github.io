@@ -3,7 +3,7 @@
 import PostCard from "../components/PostCard.astro";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
-import { getPostUrlBySlug } from "../utils/url-utils";
+import { getPostUrlBySlug, url } from "../utils/url-utils";
 
 const allPosts = await getSortedPosts();
 const tutorials = allPosts.filter((post) => post.data.category === "教程");
@@ -49,7 +49,7 @@ const interval = 50;
                     教程还在整理中。<br>
                     写文章时把 <code class="bg-[var(--inline-code-bg)] text-[var(--inline-code-color)] px-1.5 py-0.5 rounded-md text-xs">category</code> 设成 <code class="bg-[var(--inline-code-bg)] text-[var(--inline-code-color)] px-1.5 py-0.5 rounded-md text-xs">教程</code>，就会自动出现在这里。
                 </p>
-                <a href={Astro.site?.toString() ?? "/"} class="btn-regular rounded-lg h-10 px-6 mt-6 inline-flex items-center gap-2 text-sm font-medium">
+                <a href={url("/")} class="btn-regular rounded-lg h-10 px-6 mt-6 inline-flex items-center gap-2 text-sm font-medium">
                     先去首页看看
                 </a>
             </div>

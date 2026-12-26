@@ -23,35 +23,35 @@ Clash Meta for Android 是手机端常用的代理客户端，装好之后导入
 
 打开你买流量的机场网站，找到「订阅」或「一键导入」页面，点「复制订阅地址」。下面这一步选 Android 客户端，复制出来的就是手机端要用的订阅链接。
 
-![从机场复制订阅地址](/images/clash-meta-tutorial/01.png)
+![从机场复制订阅地址](/images/clash-meta-tutorial/01.webp)
 
 ## 3. 添加配置
 
 打开 Clash Meta，点击首页的「配置」，再点右上角「+」，选择「URL」。把刚才复制的订阅地址粘贴进「URL」输入框，「自动更新」建议设为 **1440 分钟**（一天），然后点右上角保存图标。
 
-![首页配置入口、URL 导入与保存](/images/clash-meta-tutorial/02.png)
+![首页配置入口、URL 导入与保存](/images/clash-meta-tutorial/02.webp)
 
 保存后在配置列表里选中刚刚新增的这条配置，左侧会显示「配置 新配置 已激活」，然后返回主页面。
 
-![选中新增的订阅配置](/images/clash-meta-tutorial/03.png)
+![选中新增的订阅配置](/images/clash-meta-tutorial/03.webp)
 
 ## 4. 启动 VPN
 
 回到首页，点击顶部「已停止 / 点此启动」。首次连接时系统会弹出「网络连接请求」，提示应用要设置一个 VPN 连接以监控网络流量——点「确定」允许即可，状态栏会出现一个钥匙图标。
 
-![首次启动时的 VPN 授权弹窗](/images/clash-meta-tutorial/04.png)
+![首次启动时的 VPN 授权弹窗](/images/clash-meta-tutorial/04.webp)
 
 ## 5. 选择节点
 
 点「代理」进入节点列表，点右上角的「闪电」按钮刷新延迟，然后挑一个延迟低的节点点击选中。
 
-![代理页刷新延迟并选择节点](/images/clash-meta-tutorial/05.png)
+![代理页刷新延迟并选择节点](/images/clash-meta-tutorial/05.webp)
 
 ## 6. 节点测不出延迟怎么办
 
 如果点了「闪电」之后节点仍然全部没有延迟，多半是 DNS 解析的问题。返回 Clash 主页，进入「设置」→「覆写」，往下拉找到「DNS」的「策略」，选择「使用内置」，返回代理页后再点一次「闪电」刷新。
 
-![覆写中设置 DNS 策略为使用内置](/images/clash-meta-tutorial/06.png)
+![覆写中设置 DNS 策略为使用内置](/images/clash-meta-tutorial/06.webp)
 
 ## 7. 验证
 

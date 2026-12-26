@@ -49,6 +49,19 @@
     }
   };
 
+  /* ---------- 季节开关：每年 12-01 ~ 次年 01-05 自动启用，其余时间完全关闭 ----------
+   * 非季节时段不创建画布、不启动循环，零开销；CFG 仍暴露以便控制台查看。 */
+  var nowDate = new Date();
+  var nowMonth = nowDate.getMonth() + 1;
+  var nowDay = nowDate.getDate();
+  var inSeason = nowMonth === 12 || (nowMonth === 1 && nowDay <= 5);
+  if (!inSeason) {
+    CFG.snow.enabled = CFG.click.enabled = CFG.trail.enabled =
+      CFG.sleigh.enabled = CFG.gift.enabled = CFG.garland.enabled = false;
+    window.ChristmasEffect = { CFG: CFG, canvas: null, setGarland: function () {} };
+    return;
+  }
+
   var reduced = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
@@ -75,6 +88,15 @@
   }
   resize();
   window.addEventListener('resize', resize);
+
+  /* ---------- 主题适配：暗色用白雪，亮色用浅灰蓝，避免白雪融进亮背景 ---------- */
+  var SNOW_LIGHT = '#7f9cc0';
+  function isDark() {
+    return document.documentElement.classList.contains('dark');
+  }
+  function snowColor(dark) { return dark ? '#ffffff' : SNOW_LIGHT; }
+  /* 粒子中的白色在亮色模式下统一替换为浅灰蓝 */
+  function particleColor(c, dark) { return (!dark && c === '#ffffff') ? SNOW_LIGHT : c; }
 
   /* ---------- 飘雪 ---------- */
   var flakes = [];
@@ -254,17 +276,21 @@
     spawnClick(x, y);
   }
 
-  function drawFlake(f) {
+  function drawFlake(f, dark) {
     ctx.globalAlpha = f.alpha * (f.far ? 0.55 : 1);
     if (f.big) {
       ctx.font = f.r + 'px serif';
       ctx.textAlign = 'center';
+      ctx.fillStyle = snowColor(dark);
       ctx.fillText('❄', f.x, f.y);
     } else {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      if (!f.far) { ctx.shadowColor = 'rgba(255,255,255,.8)'; ctx.shadowBlur = 4; }
+      ctx.fillStyle = snowColor(dark);
+      if (!f.far) {
+        ctx.shadowColor = dark ? 'rgba(255,255,255,.8)' : 'rgba(127,156,192,.8)';
+        ctx.shadowBlur = 4;
+      }
       ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -279,6 +305,7 @@
       if (CFG.garland.enabled && !document.querySelector('.xmas-garland-wrap')) setGarland(true);
     }
     ctx.clearRect(0, 0, W, H);
+    var dark = isDark();
 
     /* 飘雪 */
     if (CFG.snow.enabled) {
@@ -292,7 +319,7 @@
         if (f.y > H + 12) { flakes[i] = makeFlake(false); continue; }
         if (f.x < -20) f.x = W + 20;
         if (f.x > W + 20) f.x = -20;
-        drawFlake(f);
+        drawFlake(f, dark);
       }
     }
 
@@ -305,7 +332,7 @@
       ctx.globalAlpha = k * 0.9;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * k, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
+      ctx.fillStyle = particleColor(p.color, dark);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -324,7 +351,7 @@
       ctx.save();
       ctx.translate(q.x, q.y);
       ctx.rotate(q.spin);
-      ctx.strokeStyle = q.color;
+      ctx.strokeStyle = particleColor(q.color, dark);
       ctx.lineWidth = 1.4;
       for (var a = 0; a < 3; a++) {       // 三轴雪花
         ctx.beginPath();
@@ -338,7 +365,7 @@
 
     /* 掉落礼物 */
     if (CFG.gift.enabled) {
-      if (frame === nextGiftFrame) {
+      if (frame >= nextGiftFrame) {
         gifts.push({
           x: 60 + Math.random() * (W - 120),
           y: -30,
@@ -366,7 +393,7 @@
 
     /* 驯鹿雪橇 */
     if (CFG.sleigh.enabled) {
-      if (frame === nextSleighFrame && sleighs.length === 0) {
+      if (frame >= nextSleighFrame && sleighs.length === 0) {
         sleighs.push({ x: -140, y: 40 + Math.random() * 70, bob: 0 });
         scheduleSleigh();
       }
@@ -409,7 +436,7 @@
       ctx.save();
       ctx.translate(cf.x, cf.y);
       ctx.rotate(cf.rot);
-      ctx.fillStyle = cf.color;
+      ctx.fillStyle = particleColor(cf.color, dark);
       ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
       ctx.restore();
       ctx.globalAlpha = 1;
@@ -430,7 +457,7 @@
         ctx.fillText(s.text, s.x, s.y);
       } else {
         ctx.font = '600 ' + s.size + 'px "Segoe UI", "Microsoft YaHei", sans-serif';
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = dark ? '#ffffff' : '#3d5a80';
         ctx.shadowColor = 'rgba(230,57,70,.9)';   // 圣诞红描边光
         ctx.shadowBlur = 8;
         ctx.fillText(s.text, s.x, s.y);

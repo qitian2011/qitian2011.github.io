@@ -24,7 +24,7 @@ Clash Verge 是目前电脑端用得最多的代理客户端，Windows 和 macOS
 
 打开你买流量的机场网站，在「订阅」或「一键导入」页面复制订阅链接（通常是一个很长的一键订阅地址）。
 
-![从机场复制订阅链接](/images/clash-verge-tutorial/01.png)
+![从机场复制订阅链接](/images/clash-verge-tutorial/01.webp)
 
 ## 3. 导入订阅
 
@@ -32,7 +32,7 @@ Clash Verge 是目前电脑端用得最多的代理客户端，Windows 和 macOS
 
 点击左侧菜单的「订阅」。
 
-![点击左侧订阅菜单](/images/clash-verge-tutorial/02.png)
+![点击左侧订阅菜单](/images/clash-verge-tutorial/02.webp)
 
 ### 3.2 粘贴订阅地址并导入
 
@@ -46,7 +46,7 @@ Clash Verge 是目前电脑端用得最多的代理客户端，Windows 和 macOS
 
 导入成功后切换到左侧「代理」，在右上角把模式切换为「全局」。
 
-![切换到代理并选择全局](/images/clash-verge-tutorial/03.png)
+![切换到代理并选择全局](/images/clash-verge-tutorial/03.webp)
 
 ### 4.2 挑一个节点
 
@@ -60,7 +60,7 @@ Clash Verge 是目前电脑端用得最多的代理客户端，Windows 和 macOS
 - **IPv6**：机场支持 IPv6 时打开
 - **统一延迟**：测速结果统一按 HTTP 延迟算，比较直观
 
-![打开系统代理、IPv6、统一延迟](/images/clash-verge-tutorial/04.png)
+![打开系统代理、IPv6、统一延迟](/images/clash-verge-tutorial/04.webp)
 
 到这里就能用了。右下角流量曲线开始跳动、上方显示当前速率，就说明流量正在走代理。
 
@@ -72,13 +72,13 @@ Clash Verge 是目前电脑端用得最多的代理客户端，Windows 和 macOS
 
 进入「设置」，在 Clash 设置里把「DNS 覆写」打开。
 
-![打开 DNS 覆写](/images/clash-verge-tutorial/05.png)
+![打开 DNS 覆写](/images/clash-verge-tutorial/05.webp)
 
 ### 6.2 回「代理」页刷新延迟
 
 返回「代理」页，点击顶部的 Wi-Fi 图标（刷新延迟按钮），等几秒，节点延迟就会重新测出来。
 
-![点击刷新延迟按钮后节点恢复正常](/images/clash-verge-tutorial/06.png)
+![点击刷新延迟按钮后节点恢复正常](/images/clash-verge-tutorial/06.webp)
 
 ## 7. 验证
 
